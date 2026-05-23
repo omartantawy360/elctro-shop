@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تك ستور | أحدث الموبايلات واللابتوبات</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: {
+            primary: '#6C63FF',
+            accent:  '#00D4FF',
+            dark:    '#0A0A0F',
+            darker:  '#050508',
+            card:    '#111118',
+            border:  '#1E1E2E',
+          },
+          animation: {
+            'float':      'float 6s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'glow':       'glow 3s ease-in-out infinite',
+            'slide-up':   'slideUp .7s ease forwards',
+            'fade-in':    'fadeIn .8s ease forwards',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4,0,0.6,1) infinite',
+          },
+          keyframes: {
+            float:   { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+            glow:    { '0%,100%': { opacity: '.6' }, '50%': { opacity: '1' } },
+            slideUp: { from: { opacity: '0', transform: 'translateY(40px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+            fadeIn:  { from: { opacity: '0' }, to: { opacity: '1' } },
+          },
+          backdropBlur: { xs: '2px' },
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-darker text-white font-cairo overflow-x-hidden">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed top-0 right-0 left-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/40 group-hover:scale-110 transition-transform duration-300">
+          <i class="fa-solid fa-bolt text-white text-lg"></i>
+        </div>
+        <span class="text-2xl font-black bg-gradient-to-l from-primary to-accent bg-clip-text text-transparent">تك ستور</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden lg:flex items-center gap-1">
+        <li><a href="#hero"         class="nav-link">الرئيسية</a></li>
+        <li><a href="#categories"   class="nav-link">الموبايلات</a></li>
+        <li><a href="#categories"   class="nav-link">اللابتوبات</a></li>
+        <li><a href="#offers"       class="nav-link">العروض</a></li>
+        <li><a href="#categories"   class="nav-link">الإكسسوارات</a></li>
+        <li><a href="#footer"       class="nav-link">تواصل معنا</a></li>
+      </ul>
+
+      <!-- WhatsApp CTA + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/966500000000" target="_blank"
+           class="hidden sm:flex items-center gap-2 bg-green-500 hover:bg-green-400 text-white px-4 py-2 rounded-xl font-bold text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-500/30">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>واتساب</span>
+        </a>
+        <!-- Mobile hamburger -->
+        <button id="menu-btn" class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 rounded-xl border border-border hover:border-primary transition-colors duration-300">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden hidden glass-dark border-t border-border">
+    <ul class="flex flex-col px-6 py-4 gap-2">
+      <li><a href="#hero"       class="mobile-nav-link">الرئيسية</a></li>
+      <li><a href="#categories" class="mobile-nav-link">الموبايلات</a></li>
+      <li><a href="#categories" class="mobile-nav-link">اللابتوبات</a></li>
+      <li><a href="#offers"     class="mobile-nav-link">العروض</a></li>
+      <li><a href="#categories" class="mobile-nav-link">الإكسسوارات</a></li>
+      <li><a href="#footer"     class="mobile-nav-link">تواصل معنا</a></li>
+      <li>
+        <a href="https://wa.me/966500000000" target="_blank"
+           class="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-xl font-bold text-sm w-fit mt-2">
+          <i class="fa-brands fa-whatsapp"></i> واتساب
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+
+  <!-- Animated background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <!-- Grid overlay -->
+  <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+
+      <!-- Text Content -->
+      <div class="text-right order-2 lg:order-1 animate-slide-up">
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-2 mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span class="text-accent text-sm font-semibold">أحدث التقنيات بين يديك</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+          <span class="text-white">أحدث الموبايلات</span><br/>
+          <span class="gradient-text">واللابتوبات</span><br/>
+          <span class="text-white">بأفضل الأسعار</span>
+        </h1>
+
+        <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
+          اكتشف مجموعتنا الحصرية من أحدث الأجهزة التقنية بضمان معتمد وشحن سريع لجميع مناطق المملكة
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-end">
+          <a href="#products" class="btn-primary">
+            <i class="fa-solid fa-bag-shopping ml-2"></i>
+            تسوق الآن
+          </a>
+          <a href="#offers" class="btn-secondary">
+            <i class="fa-solid fa-tag ml-2"></i>
+            العروض الحصرية
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-8 mt-12 justify-end">
+          <div class="text-center">
+            <div class="text-3xl font-black gradient-text">+500</div>
+            <div class="text-gray-500 text-sm mt-1">منتج متاح</div>
+          </div>
+          <div class="w-px bg-border"></div>
+          <div class="text-center">
+            <div class="text-3xl font-black gradient-text">+10K</div>
+            <div class="text-gray-500 text-sm mt-1">عميل سعيد</div>
+          </div>
+          <div class="w-px bg-border"></div>
+          <div class="text-center">
+            <div class="text-3xl font-black gradient-text">5★</div>
+            <div class="text-gray-500 text-sm mt-1">تقييم العملاء</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="order-1 lg:order-2 flex justify-center items-center relative">
+        <!-- Glow ring -->
+        <div class="absolute w-80 h-80 rounded-full bg-primary/20 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute w-60 h-60 rounded-full bg-accent/10 blur-2xl animate-pulse-slow" style="animation-delay:1.5s"></div>
+
+        <!-- Phone mockup -->
+        <div class="relative z-10 animate-float">
+          <div class="phone-mockup">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80"
+                 alt="موبايل حديث" class="w-48 sm:w-56 rounded-3xl shadow-2xl shadow-primary/30 border border-white/10" />
+          </div>
+        </div>
+
+        <!-- Floating laptop -->
+        <div class="absolute -bottom-4 -right-4 sm:-right-8 z-20 animate-float-slow">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=280&q=80"
+               alt="لابتوب حديث" class="w-40 sm:w-52 rounded-2xl shadow-2xl shadow-accent/20 border border-white/10" />
+        </div>
+
+        <!-- Floating badge -->
+        <div class="absolute top-4 -left-4 glass-card rounded-2xl px-4 py-3 animate-float" style="animation-delay:2s">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-check text-green-400 text-xs"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-400">ضمان رسمي</div>
+              <div class="text-sm font-bold text-white">سنتان كاملتان</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+    <span class="text-gray-500 text-xs">اكتشف المزيد</span>
+    <i class="fa-solid fa-chevron-down text-primary"></i>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section id="categories" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="section-header">
+      <span class="section-tag">تصفح حسب الفئة</span>
+      <h2 class="section-title">اختر ما يناسبك</h2>
+      <p class="section-sub">مجموعة متنوعة من أحدث الأجهزة والإكسسوارات التقنية</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mt-12">
+
+      <!-- Category Card -->
+      <a href="#" class="category-card group">
+        <div class="cat-icon-wrap bg-gradient-to-br from-blue-600/20 to-blue-400/10 group-hover:from-blue-600/40 group-hover:to-blue-400/20">
+          <i class="fa-solid fa-mobile-screen text-blue-400 text-3xl"></i>
+        </div>
+        <span class="cat-label">موبايلات</span>
+        <span class="cat-count">+120 منتج</span>
+        <div class="cat-arrow"><i class="fa-solid fa-arrow-left text-xs"></i></div>
+      </a>
+
+      <a href="#" class="category-card group">
+        <div class="cat-icon-wrap bg-gradient-to-br from-purple-600/20 to-purple-400/10 group-hover:from-purple-600/40 group-hover:to-purple-400/20">
+          <i class="fa-solid fa-laptop text-purple-400 text-3xl"></i>
+        </div>
+        <span class="cat-label">لابتوبات</span>
+        <span class="cat-count">+85 منتج</span>
+        <div class="cat-arrow"><i class="fa-solid fa-arrow-left text-xs"></i></div>
+      </a>
+
+      <a href="#" class="category-card group">
+        <div class="cat-icon-wrap bg-gradient-to-br from-cyan-600/20 to-cyan-400/10 group-hover:from-cyan-600/40 group-hover:to-cyan-400/20">
+          <i class="fa-solid fa-headphones text-cyan-400 text-3xl"></i>
+        </div>
+        <span class="cat-label">سماعات</span>
+        <span class="cat-count">+60 منتج</span>
+        <div class="cat-arrow"><i class="fa-solid fa-arrow-left text-xs"></i></div>
+      </a>
+
+      <a href="#" class="category-card group">
+        <div class="cat-icon-wrap bg-gradient-to-br from-pink-600/20 to-pink-400/10 group-hover:from-pink-600/40 group-hover:to-pink-400/20">
+          <i class="fa-solid fa-clock text-pink-400 text-3xl"></i>
+        </div>
+        <span class="cat-label">ساعات ذكية</span>
+        <span class="cat-count">+40 منتج</span>
+        <div class="cat-arrow"><i class="fa-solid fa-arrow-left text-xs"></i></div>
+      </a>
+
+      <a href="#" class="category-card group col-span-2 sm:col-span-1">
+        <div class="cat-icon-wrap bg-gradient-to-br from-amber-600/20 to-amber-400/10 group-hover:from-amber-600/40 group-hover:to-amber-400/20">
+          <i class="fa-solid fa-plug text-amber-400 text-3xl"></i>
+        </div>
+        <span class="cat-label">إكسسوارات</span>
+        <span class="cat-count">+200 منتج</span>
+        <div class="cat-arrow"><i class="fa-solid fa-arrow-left text-xs"></i></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section id="products" class="py-24 relative">
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/3 to-transparent pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <div class="section-header">
+      <span class="section-tag">منتجاتنا المميزة</span>
+      <h2 class="section-title">الأكثر مبيعاً</h2>
+      <p class="section-sub">اختر من بين أفضل الأجهزة بأسعار تنافسية لا تُقاوم</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-3 justify-center mt-8 mb-12">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="mobile">موبايلات</button>
+      <button class="filter-btn" data-filter="laptop">لابتوبات</button>
+      <button class="filter-btn" data-filter="audio">سماعات</button>
+      <button class="filter-btn" data-filter="watch">ساعات</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-category="mobile">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80" alt="آيفون 15 برو" />
+          <span class="badge-discount">-15%</span>
+          <div class="product-actions">
+            <button class="action-btn" title="إضافة للمفضلة"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn" title="عرض سريع"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3 class="product-name">آيفون 15 برو ماكس</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(128)</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="price-new">4,299 ر.س</span>
+              <span class="price-old">5,099 ر.س</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="mobile">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80" alt="سامسونج S24" />
+          <span class="badge-new">جديد</span>
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Samsung</span>
+          <h3 class="product-name">سامسونج جالاكسي S24 ألترا</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star-half-stroke text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(94)</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="price-new">3,899 ر.س</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="laptop">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80" alt="ماك بوك برو" />
+          <span class="badge-discount">-10%</span>
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3 class="product-name">ماك بوك برو M3</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(76)</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="price-new">8,499 ر.س</span>
+              <span class="price-old">9,499 ر.س</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-category="laptop">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" alt="ديل XPS" />
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Dell</span>
+          <h3 class="product-name">ديل XPS 15 بوصة</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-regular fa-star text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(52)</span>
+          </div>
+          <div class="product-price-row">
+            <div><span class="price-new">5,799 ر.س</span></div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-category="audio">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="سماعات سوني" />
+          <span class="badge-discount">-20%</span>
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Sony</span>
+          <h3 class="product-name">سوني WH-1000XM5</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(210)</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="price-new">1,199 ر.س</span>
+              <span class="price-old">1,499 ر.س</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-category="watch">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="آبل ووتش" />
+          <span class="badge-new">جديد</span>
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3 class="product-name">آبل ووتش سيريز 9</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star-half-stroke text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(88)</span>
+          </div>
+          <div class="product-price-row">
+            <div><span class="price-new">1,699 ر.س</span></div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-category="mobile">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80" alt="هواوي P60" />
+          <span class="badge-discount">-12%</span>
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Huawei</span>
+          <h3 class="product-name">هواوي P60 برو</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-regular fa-star text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(43)</span>
+          </div>
+          <div class="product-price-row">
+            <div>
+              <span class="price-new">2,599 ر.س</span>
+              <span class="price-old">2,999 ر.س</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-category="audio">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=400&q=80" alt="إيربودز برو" />
+          <div class="product-actions">
+            <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3 class="product-name">إيربودز برو الجيل الثاني</h3>
+          <div class="product-stars">
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span class="text-gray-500 text-xs mr-1">(165)</span>
+          </div>
+          <div class="product-price-row">
+            <div><span class="price-new">899 ر.س</span></div>
+            <button class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="#" class="btn-outline">عرض جميع المنتجات <i class="fa-solid fa-arrow-left mr-2"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OFFERS ===================== -->
+<section id="offers" class="py-24 relative overflow-hidden">
+  <div class="blob blob-4"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="offers-banner rounded-3xl overflow-hidden relative">
+
+      <!-- Background layers -->
+      <div class="absolute inset-0 bg-gradient-to-l from-primary/80 via-purple-900/60 to-darker"></div>
+      <div class="absolute inset-0 grid-bg opacity-10"></div>
+      <div class="absolute top-0 left-0 w-96 h-96 bg-accent/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+
+      <div class="relative z-10 grid lg:grid-cols-2 gap-8 items-center p-8 sm:p-12 lg:p-16">
+
+        <!-- Offer Text -->
+        <div class="text-right">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-6">
+            <i class="fa-solid fa-fire text-orange-400 animate-pulse"></i>
+            <span class="text-white text-sm font-semibold">عرض محدود الوقت</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-black text-white mb-4 leading-tight">
+            خصم حتى<br/>
+            <span class="text-accent text-6xl sm:text-7xl">50%</span><br/>
+            على المنتجات المختارة
+          </h2>
+          <p class="text-gray-300 text-lg mb-8">لا تفوّت هذه الفرصة الذهبية — العرض ينتهي قريباً!</p>
+
+          <!-- Countdown Timer -->
+          <div class="flex gap-4 justify-end mb-8">
+            <div class="countdown-box">
+              <span id="cd-seconds" class="countdown-num">00</span>
+              <span class="countdown-label">ثانية</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-box">
+              <span id="cd-minutes" class="countdown-num">00</span>
+              <span class="countdown-label">دقيقة</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-box">
+              <span id="cd-hours" class="countdown-num">00</span>
+              <span class="countdown-label">ساعة</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-box">
+              <span id="cd-days" class="countdown-num">00</span>
+              <span class="countdown-label">يوم</span>
+            </div>
+          </div>
+
+          <a href="#products" class="btn-primary text-lg px-8 py-4">
+            <i class="fa-solid fa-bolt ml-2"></i>
+            تسوق العروض الآن
+          </a>
+        </div>
+
+        <!-- Offer Image -->
+        <div class="flex justify-center items-center">
+          <div class="relative">
+            <div class="absolute inset-0 bg-accent/20 rounded-full blur-3xl scale-110"></div>
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=350&q=80"
+                 alt="عرض خاص" class="relative z-10 w-56 sm:w-72 rounded-3xl shadow-2xl border border-white/10 animate-float" />
+            <!-- Price tag -->
+            <div class="absolute -top-4 -right-4 bg-red-500 text-white rounded-2xl px-4 py-2 font-black text-xl shadow-lg shadow-red-500/40 rotate-12">
+              -50%
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section id="why-us" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="section-header">
+      <span class="section-tag">لماذا تختارنا؟</span>
+      <h2 class="section-title">نقدم لك الأفضل دائماً</h2>
+      <p class="section-sub">نلتزم بتقديم أعلى مستويات الجودة والخدمة لعملائنا الكرام</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+
+      <div class="feature-card group">
+        <div class="feature-icon-wrap bg-gradient-to-br from-blue-600/20 to-blue-400/10 group-hover:from-blue-600/30 group-hover:to-blue-400/20">
+          <i class="fa-solid fa-shield-halved text-blue-400 text-3xl"></i>
+        </div>
+        <h3 class="feature-title">ضمان معتمد</h3>
+        <p class="feature-desc">ضمان رسمي لمدة سنتين على جميع المنتجات مع خدمة ما بعد البيع</p>
+        <div class="feature-glow bg-blue-500/10"></div>
+      </div>
+
+      <div class="feature-card group">
+        <div class="feature-icon-wrap bg-gradient-to-br from-green-600/20 to-green-400/10 group-hover:from-green-600/30 group-hover:to-green-400/20">
+          <i class="fa-solid fa-truck-fast text-green-400 text-3xl"></i>
+        </div>
+        <h3 class="feature-title">شحن سريع</h3>
+        <p class="feature-desc">توصيل خلال 24 ساعة لجميع مناطق المملكة العربية السعودية</p>
+        <div class="feature-glow bg-green-500/10"></div>
+      </div>
+
+      <div class="feature-card group">
+        <div class="feature-icon-wrap bg-gradient-to-br from-amber-600/20 to-amber-400/10 group-hover:from-amber-600/30 group-hover:to-amber-400/20">
+          <i class="fa-solid fa-tags text-amber-400 text-3xl"></i>
+        </div>
+        <h3 class="feature-title">أفضل الأسعار</h3>
+        <p class="feature-desc">أسعار تنافسية لا مثيل لها مع عروض وخصومات حصرية يومية</p>
+        <div class="feature-glow bg-amber-500/10"></div>
+      </div>
+
+      <div class="feature-card group">
+        <div class="feature-icon-wrap bg-gradient-to-br from-purple-600/20 to-purple-400/10 group-hover:from-purple-600/30 group-hover:to-purple-400/20">
+          <i class="fa-solid fa-headset text-purple-400 text-3xl"></i>
+        </div>
+        <h3 class="feature-title">دعم فني</h3>
+        <p class="feature-desc">فريق دعم متخصص متاح على مدار الساعة لمساعدتك في أي وقت</p>
+        <div class="feature-glow bg-purple-500/10"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials" class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/3 to-transparent pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <div class="section-header">
+      <span class="section-tag">آراء عملائنا</span>
+      <h2 class="section-title">ماذا يقولون عنا</h2>
+      <p class="section-sub">آلاف العملاء السعداء يثقون بنا في كل عملية شراء</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+
+      <div class="testimonial-card">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+          <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+          <i class="fa-solid fa-star text-amber-400"></i>
+        </div>
+        <p class="text-gray-300 leading-relaxed mb-6">"تجربة تسوق رائعة! وصل الجهاز في نفس اليوم وكان مغلفاً بشكل احترافي. سعر ممتاز مقارنة بالمتاجر الأخرى. بالتأكيد سأتسوق مجدداً."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-lg">م</div>
+          <div>
+            <div class="font-bold text-white">محمد العتيبي</div>
+            <div class="text-gray-500 text-sm">الرياض</div>
+          </div>
+          <div class="mr-auto">
+            <i class="fa-solid fa-quote-right text-primary/30 text-3xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+          <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+          <i class="fa-solid fa-star text-amber-400"></i>
+        </div>
+        <p class="text-gray-300 leading-relaxed mb-6">"اشتريت لابتوب ماك بوك وكانت الخدمة ممتازة من البداية للنهاية. الضمان واضح والدعم الفني سريع الاستجابة. أنصح الجميع بالتسوق من هنا."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-lg">س</div>
+          <div>
+            <div class="font-bold text-white">سارة الشمري</div>
+            <div class="text-gray-500 text-sm">جدة</div>
+          </div>
+          <div class="mr-auto">
+            <i class="fa-solid fa-quote-right text-primary/30 text-3xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="flex items-center gap-1 mb-4">
+          <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+          <i class="fa-solid fa-star text-amber-400"></i><i class="fa-solid fa-star text-amber-400"></i>
+          <i class="fa-solid fa-star-half-stroke text-amber-400"></i>
+        </div>
+        <p class="text-gray-300 leading-relaxed mb-6">"أسعار لا تُصدق مع جودة عالية. اشتريت آيفون 15 بسعر أقل من أي مكان آخر. الموقع سهل الاستخدام والدفع آمن تماماً."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center font-bold text-lg">ع</div>
+          <div>
+            <div class="font-bold text-white">عبدالله القحطاني</div>
+            <div class="text-gray-500 text-sm">الدمام</div>
+          </div>
+          <div class="mr-auto">
+            <i class="fa-solid fa-quote-right text-primary/30 text-3xl"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust badges -->
+    <div class="flex flex-wrap justify-center gap-8 mt-16 opacity-60">
+      <div class="flex items-center gap-2 text-gray-400">
+        <i class="fa-solid fa-lock text-green-400"></i>
+        <span class="text-sm">دفع آمن 100%</span>
+      </div>
+      <div class="flex items-center gap-2 text-gray-400">
+        <i class="fa-solid fa-rotate-left text-blue-400"></i>
+        <span class="text-sm">إرجاع مجاني خلال 14 يوم</span>
+      </div>
+      <div class="flex items-center gap-2 text-gray-400">
+        <i class="fa-solid fa-certificate text-amber-400"></i>
+        <span class="text-sm">منتجات أصلية 100%</span>
+      </div>
+      <div class="flex items-center gap-2 text-gray-400">
+        <i class="fa-solid fa-headset text-purple-400"></i>
+        <span class="text-sm">دعم 24/7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="footer" class="relative pt-20 pb-8 border-t border-border overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+  <div class="blob blob-5"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <a href="#" class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/40">
+            <i class="fa-solid fa-bolt text-white text-lg"></i>
+          </div>
+          <span class="text-2xl font-black bg-gradient-to-l from-primary to-accent bg-clip-text text-transparent">تك ستور</span>
+        </a>
+        <p class="text-gray-500 leading-relaxed mb-6">وجهتك الأولى لأحدث الأجهزة التقنية بأفضل الأسعار وأعلى جودة في المملكة العربية السعودية.</p>
+        <div class="flex gap-3">
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-snapchat"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/966500000000" class="social-icon text-green-400 border-green-400/30 hover:bg-green-400/10"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="footer-heading">روابط سريعة</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="footer-link">الرئيسية</a></li>
+          <li><a href="#categories" class="footer-link">الموبايلات</a></li>
+          <li><a href="#categories" class="footer-link">اللابتوبات</a></li>
+          <li><a href="#offers" class="footer-link">العروض والخصومات</a></li>
+          <li><a href="#categories" class="footer-link">الإكسسوارات</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div>
+        <h4 class="footer-heading">الدعم والمساعدة</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="footer-link">سياسة الإرجاع</a></li>
+          <li><a href="#" class="footer-link">الشحن والتوصيل</a></li>
+          <li><a href="#" class="footer-link">الضمان والصيانة</a></li>
+          <li><a href="#" class="footer-link">الأسئلة الشائعة</a></li>
+          <li><a href="#" class="footer-link">تتبع الطلب</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="footer-heading">تواصل معنا</h4>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-primary mt-1 flex-shrink-0"></i>
+            <span class="text-gray-400 text-sm">الرياض، المملكة العربية السعودية، حي العليا</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fa-solid fa-phone text-primary flex-shrink-0"></i>
+            <a href="tel:+966500000000" class="text-gray-400 text-sm hover:text-white transition-colors">+966 50 000 0000</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fa-solid fa-envelope text-primary flex-shrink-0"></i>
+            <a href="mailto:info@techstore.sa" class="text-gray-400 text-sm hover:text-white transition-colors">info@techstore.sa</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="fa-solid fa-clock text-primary flex-shrink-0"></i>
+            <span class="text-gray-400 text-sm">السبت – الخميس: 9ص – 10م</span>
+          </li>
+        </ul>
+
+        <!-- Map placeholder -->
+        <div class="mt-5 rounded-xl overflow-hidden border border-border h-28 bg-card flex items-center justify-center">
+          <div class="text-center text-gray-600">
+            <i class="fa-solid fa-map-location-dot text-2xl mb-1 text-primary/50"></i>
+            <p class="text-xs">خريطة الموقع</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Payment methods -->
+    <div class="flex flex-wrap items-center justify-between gap-4 py-6 border-t border-border">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="text-gray-500 text-sm">طرق الدفع المقبولة:</span>
+        <div class="flex gap-2">
+          <div class="payment-badge"><i class="fa-brands fa-cc-visa text-blue-400"></i></div>
+          <div class="payment-badge"><i class="fa-brands fa-cc-mastercard text-red-400"></i></div>
+          <div class="payment-badge"><i class="fa-brands fa-apple-pay text-white"></i></div>
+          <div class="payment-badge text-xs font-bold text-green-400">مدى</div>
+          <div class="payment-badge text-xs font-bold text-purple-400">تابي</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-gray-500 text-sm">
+        <i class="fa-solid fa-lock text-green-400 text-xs"></i>
+        <span>دفع آمن ومشفر</span>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center pt-6 border-t border-border">
+      <p class="text-gray-600 text-sm">
+        © 2025 تك ستور. جميع الحقوق محفوظة.
+        <span class="text-gray-700 mx-2">|</span>
+        صُنع بـ <i class="fa-solid fa-heart text-red-500 text-xs"></i> في المملكة العربية السعودية
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart notification toast -->
+<div id="cart-toast" class="fixed bottom-6 left-6 glass-card border border-green-500/30 rounded-2xl px-5 py-4 flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-500 z-50 shadow-xl shadow-green-500/10">
+  <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
+    <i class="fa-solid fa-check text-green-400 text-sm"></i>
+  </div>
+  <span class="text-white font-semibold text-sm">تمت الإضافة إلى السلة</span>
+</div>
+
+<!-- Scroll to top button -->
+<button id="scroll-top" class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center shadow-lg shadow-primary/40 opacity-0 translate-y-4 transition-all duration-300 z-50 hover:scale-110">
+  <i class="fa-solid fa-chevron-up text-white"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
